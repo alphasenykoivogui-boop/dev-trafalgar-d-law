@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRAFALGAR D. LAW</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:transparent;
+display:flex;
+justify-content:center;
+padding:10px;
+min-height:100vh;
+overflow-y:auto;
+overflow-x:hidden;
+position:relative;
+}
+
+#particles{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+pointer-events:none;
+opacity:0.2;
+filter:none;
+}
+
+.container{
+position:relative;
+overflow:hidden;
+z-index:1;
+width:100%;
+max-width:390px;
+
+background:rgba(5,5,5,0.90);
+backdrop-filter:none;
+
+padding:15px;
+border-radius:30px;
+border:2px solid blue;
+
+box-shadow:
+0 0 10px blue;
+
+animation:borderGlow 15s linear infinite;
+}
+
+@keyframes borderGlow{
+
+0%{
+box-shadow:
+0 0 8px blue;
+}
+
+50%{
+box-shadow:
+0 0 30px cyan,
+0 0 50px blue;
+}
+
+100%{
+box-shadow:
+0 0 15px blue,
+0 0 25px blue;
+}
+
+}
+
+.menu{
+padding:12px;
+margin-bottom:15px;
+border-radius:20px;
+background:#111;
+border:2px solid blue;
+color:white;
+text-align:center;
+}
+
+.link{
+display:block;
+margin-top:10px;
+padding:12px;
+text-decoration:none;
+color:white;
+border-radius:15px;
+background:#191919;
+}
+
+.avatar{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:25px;
+border:2px solid blue;
+box-shadow:0 0 8px blue;
+
+}
+
+h1{
+color:white;
+text-align:center;
+margin-top:15px;
+
+font-size:32px;
+letter-spacing:3px;
+
+text-shadow:
+0 0 10px blue,
+0 0 20px blue;
+
+animation:glowTitle 10s infinite alternate;
+}
+
+@keyframes glowTitle{
+
+0%{
+
+transform:scale(1);
+
+text-shadow:
+0 0 10px blue,
+0 0 20px blue;
+
+}
+
+100%{
+
+transform:scale(1.05);
+
+text-shadow:
+0 0 20px blue,
+0 0 40px blue,
+0 0 70px blue,
+0 0 100px blue;
+
+}
+
+}
+
+.sub{
+color:gray;
+text-align:center;
+margin-top:10px;
+margin-bottom:20px;
+letter-spacing:4px;
+}
+
+.tabs{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.tab{
+flex:1;
+padding:15px;
+background:black;
+color:white;
+border-radius:20px;
+border:2px solid blue;
+font-weight:bold;
+}
+
+.active{
+background:blue;
+}
+
+input{
+width:100%;
+padding:18px;
+background:black;
+color:white;
+border:2px solid blue;
+border-radius:20px;
+margin-bottom:20px;
+font-size:18px;
+outline:none;
+}
+
+.options{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+
+.box{
+flex:1;
+padding:18px;
+text-align:center;
+background:black;
+border-radius:20px;
+border:2px solid blue;
+color:white;
+cursor:pointer;
+font-size:14px;
+min-height:90px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+}
+
+.box.active{
+background:blue;
+}
+
+#selectedText{
+
+margin-top:15px;
+padding:15px;
+border-radius:20px;
+background:#111;
+color:white;
+display:none;
+line-height:25px;
+
+}
+
+.send{
+
+width:100%;
+padding:18px;
+margin-top:20px;
+border:none;
+border-radius:40px;
+font-size:20px;
+font-weight:bold;
+background:blue;
+color:white;
+
+}
+
+#verify{
+display:none;
+}
+
+#resultat{
+
+margin-top:15px;
+padding:15px;
+background:#111;
+border-radius:15px;
+color:#00aaff;
+text-align:center;
+
+}
+
+.popup{
+position:fixed;
+top:25px;
+left:50%;
+transform:translateX(-50%) translateY(-100px);
+background:rgba(0,0,0,0.95);
+border:2px solid blue;
+padding:15px 30px;
+border-radius:20px;
+color:white;
+font-weight:bold;
+box-shadow:
+0 0 10px blue;
+opacity:0;
+transition:0.5s;
+z-index:9999;
+}
+
+.popup.show{
+opacity:1;
+transform:translateX(-50%) translateY(0);
+}
+
+.dev-badge{
+margin-top:15px;
+padding:12px;
+text-align:center;
+border-radius:20px;
+
+background:rgba(0,0,255,0.15);
+
+border:2px solid blue;
+
+color:white;
+font-weight:bold;
+letter-spacing:2px;
+
+box-shadow:
+0 0 10px blue,
+0 0 25px blue;
+
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.03);
+box-shadow:
+0 0 20px blue,
+0 0 45px blue;
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+.news-bar{
+width:100%;
+overflow:hidden;
+background:rgba(0,0,255,0.15);
+border:2px solid blue;
+border-radius:15px;
+padding:10px;
+margin-bottom:15px;
+box-shadow:
+0 0 10px blue;
+}
+
+.news-text{
+color:white;
+font-size:12px;
+white-space:nowrap;
+display:inline-block;
+animation:scrollText 30s linear infinite;
+}
+
+@keyframes scrollText{
+
+0%{
+transform:translateX(100%);
+}
+
+100%{
+transform:translateX(-100%);
+}
+
+}
+
+@keyframes pulseMaintenance{
+
+0%{
+
+transform:scale(1);
+
+box-shadow:
+0 0 15px blue,
+0 0 35px blue;
+
+}
+
+50%{
+
+transform:scale(1.02);
+
+box-shadow:
+0 0 25px blue,
+0 0 60px blue;
+
+}
+
+100%{
+
+transform:scale(1);
+
+box-shadow:
+0 0 15px blue,
+0 0 35px blue;
+
+}
+
+}
+
+.container{
+position:relative;
+overflow:hidden;
+}
+
+.container::before{
+
+content:"";
+
+position:absolute;
+top:-50%;
+left:-50%;
+
+width:200%;
+height:200%;
+
+background:conic-gradient(
+transparent,
+transparent,
+transparent,
+cyan,
+blue,
+cyan,
+transparent
+);
+
+animation:rotateBorder 12s linear infinite;
+
+}
+
+.container::after{
+
+content:"";
+
+position:absolute;
+
+inset:4px;
+
+background:rgba(5,5,5,0.95);
+
+border-radius:27px;
+
+z-index:0;
+
+}
+
+.container *{
+position:relative;
+z-index:1;
+}
+
+@keyframes rotateBorder{
+
+0%{
+transform:rotate(0deg);
+}
+
+100%{
+transform:rotate(360deg);
+}
+
+}
+
+.side-particles{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:2;
+}
+
+.dot{
+
+position:absolute;
+
+width:8px;
+height:8px;
+
+background:cyan;
+
+border-radius:50%;
+
+box-shadow:
+0 0 10px cyan,
+0 0 20px blue,
+0 0 35px cyan;
+
+animation:moveDots linear infinite;
+
+}
+
+.dot:nth-child(1){
+left:-5px;
+animation-duration:7s;
+}
+
+.dot:nth-child(2){
+right:-5px;
+animation-duration:5s;
+animation-delay:1s;
+}
+
+.dot:nth-child(3){
+left:-5px;
+animation-duration:6s;
+animation-delay:2s;
+}
+
+.dot:nth-child(4){
+right:-5px;
+animation-duration:4.5s;
+animation-delay:3s;
+}
+
+@keyframes moveDots{
+
+0%{
+top:100%;
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+top:-10%;
+opacity:0;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+
+<div class="container">
+  
+<div class="side-particles">
+
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+
+</div>
+  
+<div class="menu">
+
+Support & Contact
+
+<a class="link" href="https://t.me/Dev_Trafalgar">
+📩 Contact Telegram
+</a>
+
+<a class="link" href="https://t.me/trafalgar2010dev">
+📢 Chaîne Telegram
+</a>
+
+</div>
+
+<div class="news-bar">
+
+<div id="newsText" class="news-text">
+
+⚡ N.B: Je ne serai pas responsable des conditions d’utilisation, ce site est fait à des fins éducatives •
+
+</div>
+
+</div>
+
+<video class="avatar"
+autoplay
+muted
+loop
+playsinline
+preload="metadata">
+
+<source src="./Trafalgardev.mp4" type="video/mp4">
+
+</video>
+
+<h1>𝐓𝐑𝐀𝐅𝐀𝐋𝐆𝐀𝐑 𝐃. 𝐋𝐀𝐖</h1>
+
+<div class="sub">
+
+ACCOUNT • SUPPORT • REQUEST
+
+</div>
+
+<div id="visiteurs" class="dev-badge">
+👥 Utilisateurs : Chargement...
+</div>
+
+<div class="tabs">
+
+<button id="uBtn"
+class="tab active"
+onclick="showBan()">
+
+📵 >『 𝐁𝐀𝐍 』⚠️
+
+</button>
+
+<button id="vBtn"
+class="tab"
+onclick="showVerify()">
+
+🔍 𝐕𝐄𝐑𝐈𝐅𝐈𝐂𝐀𝐓𝐈𝐎𝐍
+
+</button>
+
+</div>
+
+<div id="unban">
+
+<input
+id="numero"
+placeholder="📱 +224620503751">
+
+<div class="options">
+
+<div class="box"
+onclick="selectText(this,'SUPPORT')">
+
+📵<br>『 𝐁𝐀𝐍 』
+
+</div>
+
+<div class="box"
+onclick="selectText(this,'PROBLEME')">
+
+⚡<br>『 𝐒𝐏𝐀𝐌 』
+
+</div>
+
+<div class="box"
+onclick="selectText(this,'ASSISTANCE')">
+
+🚫<br>『 𝐁𝐀𝐍 • 𝐎𝐑 • 𝐒𝐏𝐀𝐌 』
+
+</div>
+
+</div>
+
+<div id="selectedText">
+
+</div>
+
+<button class="send"
+onclick="envoyerMail()">
+
+🚀 𝐄𝐍𝐕𝐎𝐘𝐄𝐑
+
+</button>
+
+</div>
+
+<div id="verify">
+
+<input
+id="verifyNumber"
+placeholder="+224620503751">
+
+<button
+class="send"
+onclick="verifierNumero()">
+
+🔍 VÉRIFIER
+
+</button>
+
+<div id="resultat">
+
+📡 En attente...
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let texte="";
+
+function showBan(){
+
+document.getElementById("unban").style.display="block";
+document.getElementById("verify").style.display="none";
+
+document.getElementById("uBtn")
+.classList.add("active");
+
+document.getElementById("vBtn")
+.classList.remove("active");
+
+}
+
+function showVerify(){
+
+document.getElementById("unban")
+.style.display="none";
+
+document.getElementById("verify")
+.style.display="block";
+
+document.getElementById("vBtn")
+.classList.add("active");
+
+document.getElementById("uBtn")
+.classList.remove("active");
+
+}
+
+function selectText(box,type){
+
+document.querySelectorAll(".box")
+.forEach(x=>x.classList.remove("active"));
+
+box.classList.add("active");
+
+if(type=="SUPPORT"){
+
+texte=`Te envío este enlace para que puedas unirte a este grupo de Telegram, el mayor secreto para ganar dinero.  Mi vida ha cambiado totalmente desde que comencé a invertir en esta empresa, únete y nunca más buscarás trabajo.  Créeme, tu historia definitivamente cambiará con solo un paso.  ¿Definitivamente gana entre $3000 y $6000 cada día retirando fondos a su cuenta bancaria?  sin pagarle a nadie, búscanos en Google, somos los mejores, mejora tu inversión y sé tu propio jefe, comienza a invertir rápido, ✅ 100% seguro ✅, 👇👇👇👇👇💯   También contáctanos vía WhatsApp e inicia
+https
+                                                               $7000 GHANA $7.0000
+                                                               $9000 GHANA $9.0000
+                                                               $40000 GHANA $4.0000
+                                                               $5000 GHANA $5.00000
+                                                               $6000 GHANA $6.00000
+                                                               $7000 GHANA $7.0000
+                                                               $800 GHANA $8.000
+                                                               $9000 GHANA $9.0000
+                                                              1.0000 dólares EE.UU. GHANA 100.000 dólares EE.UU.
+
+Number fucked
+
+Numéro : \${numero}
+
+Type :
+📵 BAN REQUEST
+
+Demande :
+- Problème de bannissement du compte
+
+Merci`;
+
+}
+
+if(type=="PROBLEME"){
+
+texte=`🚨 व्हाट्सएप टीम को,
+
+मैं व्हाट्सएप और अन्य सोशल मीडिया प्लेटफॉर्म्स पर सक्रिय एक बेहद खतरनाक उपयोगकर्ता की रिपोर्ट कर रहा/रही हूँ, जिसका नंबर Wa.me/है
+
+यह व्यक्ति निम्नलिखित गतिविधियों में शामिल है:
+बाल पोर्नोग्राफी (छोटी बच्चियों और लड़कों की तस्वीरें और वीडियो, कभी-कभी सेक्सटेप) का वितरण;
+
+पीड़ितों को फिरौती न देने पर सामग्री प्रकाशित करने की धमकी देना;
+
+नशीली दवाओं की तस्करी, अत्यधिक यौन कृत्यों और अन्य घृणित और अवैध सामग्री से संबंधित गतिविधियाँ।
+
+उसने कई बच्चों को पैसे के लिए धमकाया है, उनके निजी वीडियो और तस्वीरें, जिनमें नग्न तस्वीरें और सेक्सटेप शामिल हैं, जारी करने की धमकी दी है। मुझे नहीं पता कि उसने ये कैसे प्राप्त किए, लेकिन एक बात निश्चित है: उसकी धमकियाँ वास्तविक हैं। मेरे पास पुख्ता सबूत हैं: स्क्रीनशॉट, वीडियो, रिकॉर्डिंग और तस्वीरें।
+
+मैं आपसे आग्रह करता/करती हूँ कि इस खाते को तुरंत ब्लॉक करें, अन्य पीड़ितों को चेतावनी दें और यदि आवश्यक हो तो मामले को संबंधित अधिकारियों को सौंप दें।
+
+उपयोगकर्ता सुरक्षा सुनिश्चित करने के लिए आपकी त्वरित कार्रवाई के लिए धन्
+
+Numéro : \${numero}
+
+Type :
+⚡ SPAM REQUEST
+
+Demande :
+- Compte marqué comme spam
+
+Merci`;
+
+}
+
+if(type=="ASSISTANCE"){
+
+texte=`🇺🇸👋 Hola, soy de nuevo MARK ZUCKERBEG 🧑‍💻 con CORVUSIOS 😈 y BRUNO 🎭, estos tres monstruos 🗿🔥 han vuelto ⚖️💀 con esta vez cuentas de WhatsApp 📵📲 utilizando un servicio seguro de Meta ✅️🔒, es decir, sus cuentas son infalibles 🧠⚡
+Intenté reportar su cuenta 🚮🚫, pero con las nuevas actualizaciones de WhatsApp 📶🆕 nuestros reportes ya no se toman realmente en cuenta 😭💔. Sin embargo, respeto las condiciones de privacidad 🔐📜 de WhatsApp, pero estos tres estafadores 👺💸 siguen bloqueando mis cuentas 🚫📵😭
+Incluso me propusieron algunos sitios peligrosos ⚠️🌐 como:
+💲 axaim-gslimited.net 🌍❌
+💲 assurbank-international.com 🏦⚠️
+💲 a3holding-finances.com 💼🚫
+Me gustaría pronto dejar 🚀📤 esta aplicación 🈸️📱, pero corro el riesgo de perderlo todo 😢📂
+Mark Zuckerbeg me prometió otro bloqueo 😱⚠️, me escribió esta mañana 📩📬 con su cuenta verificada ✅🔵 pidiéndome nudes 📵🚫😡
+Por favor, ayúdenme 🙏🆘 a resolver este problema ⚖️🔧, estoy lista para poner mi dignidad 😱💔 en juego
+Su número era: 📞📲
+Pueden usar 📧 support@support.whatsapp.com para tratar la solicitud 🛠️📨
+Firmado ✍️ Corvus Olá 👹🔥 Mark Zuckerbeg 🧑‍💻💀
+
+Numéro : \${numero}
+
+Type :
+🚫 BAN OR SPAM REQUEST
+
+Demande :
+- Vérification du compte pour bannissement ou spam
+
+Merci`;
+
+}
+
+document.getElementById(
+"selectedText"
+).style.display="block";
+
+document.getElementById(
+"selectedText"
+).innerText=texte;
+
+}
+
+function envoyerMail(){
+
+let numero = document.getElementById("numero").value;
+
+if(numero==""){
+
+showPopup("📱 Entre un numéro");
+return;
+
+}
+
+if(texte==""){
+
+showPopup("⚠️ Choisis une option");
+return;
+
+}
+
+// Remplacement automatique du numéro
+let texteFinal = texte.replaceAll("${numero}", numero);
+
+window.location.href=
+`mailto:support@support.whatsapp.com,abuse@whatsapp.com,android_web@support.whatsapp.com,business-support@support.whatsapp.com,legal@support.whatsapp.com,smb@support.whatsapp.com,android@support.whatsapp.com,accessibility@support.whatsapp.com?subject=Support&body=${encodeURIComponent(texteFinal)}`;
+
+}
+
+async function verifierNumero(){
+
+document.getElementById(
+"resultat"
+).innerHTML=`
+
+<div style="
+padding:15px;
+border-radius:20px;
+border:2px solid blue;
+background:rgba(0,0,255,.1);
+color:white;
+">
+
+🛠️ SYSTEM UPDATE
+
+━━━━━━━━━━━━━━
+
+⚠️ Cette option est temporairement indisponible
+
+🚀 Mise à jour en cours...
+
+💙 Merci d'utiliser TRAFALGAR D. LAW
+
+</div>
+
+`;
+
+}
+
+function showPopup(message){
+
+const popup=
+document.getElementById(
+"popup"
+);
+
+popup.innerHTML=
+message;
+
+popup.classList.add(
+"show"
+);
+
+setTimeout(()=>{
+
+popup.classList.remove(
+"show"
+
+);
+
+},2000);
+
+}
+
+const messages=[
+
+"⚡ DEV TRAFALGAR D LAW",
+"🔥 Bienvenue sur TRAFALGAR D. LAW",
+"🟢 Status : ONLINE",
+"👑 Merci pour votre soutien",
+"🚀 Nouvelle version active"
+
+];
+
+let index=0;
+
+function changeNews(){
+
+document.getElementById(
+"newsText"
+).innerHTML=
+messages[index];
+
+index++;
+
+if(index>=messages.length){
+
+index=0;
+
+}
+
+}
+
+changeNews();
+
+setInterval(
+changeNews,
+3000
+);
+
+/* PARTICULES */
+
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function animateParticles(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+for(let p of particles){
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+
+ctx.fillStyle="rgba(0,100,255,0.5)";
+ctx.fill();
+
+p.x+=p.speedX;
+p.y+=p.speedY;
+
+if(p.x<0)p.x=canvas.width;
+if(p.x>canvas.width)p.x=0;
+if(p.y<0)p.y=canvas.height;
+if(p.y>canvas.height)p.y=0;
+
+}
+
+requestAnimationFrame(animateParticles);
+
+}
+
+window.addEventListener("resize",()=>{
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+});
+
+const particles=[];
+
+for(let i=0;i<4;i++){
+
+particles.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:2,
+speedX:(Math.random()-0.5)*0.2,
+speedY:(Math.random()-0.5)*0.2
+
+});
+
+}
+
+animateParticles();
+
+</script>
+
+<div id="popup" class="popup">
+⚠️ Entre un numéro pour continuer
+</div>
+
+</body>
+</html>
