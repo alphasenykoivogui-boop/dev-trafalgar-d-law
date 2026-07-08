@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ DEV LORD EMERAUDE - WhatsApp Ban Checker ⚡</title>
+    
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 100, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(0, 255, 100, 0.03) 0%, transparent 50%);
+        }
+
+        /* ===== CONTAINER PRINCIPAL ===== */
+        .container {
+            background: linear-gradient(145deg, #0d0d0d, #1a1a1a);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 520px;
+            width: 100%;
+            border: 2px solid rgba(0, 255, 100, 0.2);
+            box-shadow: 
+                0 0 40px rgba(0, 255, 100, 0.05),
+                inset 0 0 40px rgba(0, 255, 100, 0.02);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Effet de grille hacker */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 100, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 100, 0.02) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+
+        /* ===== EN-TÊTE ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 255, 100, 0.15);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .glitch-text {
+            color: #00ff66;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(0, 255, 100, 0.3);
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { opacity: 1; }
+            92% { opacity: 0.8; transform: skewX(-2px); }
+            94% { opacity: 1; transform: skewX(2px); }
+            96% { opacity: 0.8; transform: skewX(-1px); }
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background: #00ff66;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 0 20px rgba(0, 255, 100, 0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.8); }
+        }
+
+        /* ===== TITRE ===== */
+        .main-title {
+            text-align: center;
+            margin: 15px 0 30px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-title .dev-name {
+            color: #00ff66;
+            font-size: 12px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            background: rgba(0, 255, 100, 0.05);
+            padding: 5px 15px;
+            border: 1px solid rgba(0, 255, 100, 0.15);
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .main-title h1 {
+            color: #00ff66;
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-shadow: 0 0 30px rgba(0, 255, 100, 0.2);
+            transition: all 0.5s;
+        }
+
+        .main-title h1 .highlight {
+            color: #ffffff;
+            background: linear-gradient(135deg, #00ff66, #00cc55);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 255, 100, 0.3);
+        }
+
+        .main-title .sub {
+            color: #446655;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-top: 8px;
+        }
+
+        .matrix-line {
+            color: rgba(0, 255, 100, 0.15);
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 5px;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        /* ===== ZONE DE RECHERCHE ===== */
+        .search-section {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(0, 255, 100, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            padding: 0 15px;
+            border: 1px solid rgba(0, 255, 100, 0.15);
+            margin-bottom: 12px;
+            transition: all 0.3s;
+        }
+
+        .input-group:focus-within {
+            border-color: #00ff66;
+            box-shadow: 0 0 20px rgba(0, 255, 100, 0.1);
+        }
+
+        .country-code {
+            color: #00ff66;
+            font-weight: bold;
+            font-size: 16px;
+            margin-right: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 100, 0.2);
+        }
+
+        .input-group input {
+            background: transparent;
+            border: none;
+            padding: 14px 0;
+            color: #00ff66;
+            font-size: 16px;
+            width: 100%;
+            outline: none;
+            font-family: 'Courier New', monospace;
+        }
+
+        .input-group input::placeholder {
+            color: #335544;
+            font-family: 'Courier New', monospace;
+        }
+
+        .check-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #00ff66, #00cc55);
+            color: #0a0a0a;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 3px;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .check-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 40px rgba(0, 255, 100, 0.3);
+        }
+
+        .check-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* ===== RÉSULTAT ===== */
+        .result-card {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 1px solid rgba(0, 255, 100, 0.1);
+            display: none;
+            animation: slideUp 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .result-card.show {
+            display: block;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 255, 100, 0.1);
+            margin-bottom: 15px;
+        }
+
+        #statusIcon {
+            font-size: 32px;
+            animation: iconPulse 2s infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        #statusTitle {
+            color: #00ff66;
+            font-weight: bold;
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(0, 255, 100, 0.2);
+        }
+
+        .result-body {
+            margin: 15px 0;
+        }
+
+        .result-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 255, 100, 0.05);
+        }
+
+        .result-line:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            color: #446655;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .value {
+            color: #00ff66;
+            font-size: 13px;
+            font-weight: 500;
+            text-align: right;
+            max-width: 60%;
+            word-break: break-all;
+            text-shadow: 0 0 10px rgba(0, 255, 100, 0.1);
+        }
+
+        .status-banned {
+            color: #ff3366 !important;
+            text-shadow: 0 0 20px rgba(255, 51, 102, 0.3) !important;
+        }
+
+        .status-active {
+            color: #00ff66 !important;
+            text-shadow: 0 0 20px rgba(0, 255, 100, 0.3) !important;
+        }
+
+        .status-checking {
+            color: #ffaa00 !important;
+            text-shadow: 0 0 20px rgba(255, 170, 0, 0.3) !important;
+        }
+
+        /* ===== BOUTONS ===== */
+        .result-footer {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0, 255, 100, 0.1);
+        }
+
+        .report-btn {
+            flex: 1;
+            padding: 12px;
+            background: rgba(255, 51, 102, 0.15);
+            color: #ff3366;
+            border: 1px solid rgba(255, 51, 102, 0.3);
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 11px;
+            letter-spacing: 1px;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+        }
+
+        .report-btn:hover {
+            background: rgba(255, 51, 102, 0.25);
+            box-shadow: 0 0 20px rgba(255, 51, 102, 0.1);
+        }
+
+        .close-btn {
+            flex: 1;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #446655;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 11px;
+            letter-spacing: 1px;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .support-btn {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(0, 255, 100, 0.15), rgba(0, 255, 100, 0.05));
+            color: #00ff66;
+            border: 1px solid rgba(0, 255, 100, 0.2);
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 11px;
+            letter-spacing: 1px;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+        }
+
+        .support-btn:hover {
+            background: rgba(0, 255, 100, 0.2);
+            box-shadow: 0 0 30px rgba(0, 255, 100, 0.1);
+            transform: scale(1.02);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #223322;
+            font-size: 11px;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer .lord {
+            color: #00ff66;
+            opacity: 0.5;
+        }
+
+        .footer .emeraude {
+            color: #00ff66;
+            opacity: 0.3;
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff66, transparent);
+            animation: scan 4s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes scan {
+            0% { top: 0; opacity: 0.3; }
+            50% { opacity: 0.6; }
+            100% { top: 100%; opacity: 0.3; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 500px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .main-title h1 {
+                font-size: 20px;
+            }
+            
+            .result-footer {
+                flex-direction: column;
+            }
+        }
+
+        /* ===== ANIMATION TYPING ===== */
+        .typing {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid #00ff66;
+            animation: typing 2s steps(20) infinite;
+        }
+
+        @keyframes typing {
+            0%, 100% { border-color: #00ff66; }
+            50% { border-color: transparent; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Ligne de scan -->
+    <div class="scan-line"></div>
+
+    <!-- ===== EN-TÊTE ===== -->
+    <div class="header">
+        <span class="glitch-text">⚡ DEV LORD EMERAUDE ⚡</span>
+        <div class="status-dot"></div>
+    </div>
+
+    <!-- ===== TITRE ===== -->
+    <div class="main-title">
+        <div class="dev-name">✦ DEV LORD EMERAUDE ✦</div>
+        <h1>
+            <span class="highlight">BAN</span> CHECKER
+        </h1>
+        <div class="sub">▸ SECURITY SCANNER v3.0 ◂</div>
+        <div class="matrix-line">01001000 01000001 01000011 01001011 01000101 01010010</div>
+    </div>
+
+    <!-- ===== RECHERCHE ===== -->
+    <div class="search-section">
+        <div class="input-group">
+            <span class="country-code">+509</span>
+            <input 
+                type="text" 
+                id="numeroInput" 
+                placeholder="ENTER NUMBER..."
+                maxlength="15"
+                autocomplete="off"
+            >
+        </div>
+        <button id="checkBtn" class="check-btn">
+            ⚡ VERIFY ⚡
+        </button>
+    </div>
+
+    <!-- ===== RÉSULTAT ===== -->
+    <div id="result" class="result-card">
+        <div class="result-header">
+            <span id="statusIcon">🟢</span>
+            <span id="statusTitle">SCANNING...</span>
+        </div>
+        
+        <div class="result-body">
+            <div class="result-line">
+                <span class="label">✦ STATUS</span>
+                <span id="statutDetail" class="value status-checking">CHECKING...</span>
+            </div>
+            <div class="result-line">
+                <span class="label">✦ NUMBER</span>
+                <span id="numeroAffiche" class="value">--</span>
+            </div>
+            <div class="result-line">
+                <span class="label">✦ REPORTS</span>
+                <span id="spamCount" class="value">0</span>
+            </div>
+            <div class="result-line">
+                <span class="label">✦ SCAN ID</span>
+                <span id="scanId" class="value">0x7F3A</span>
+            </div>
+        </div>
+
+        <div class="result-footer">
+            <button id="reportBtn" class="report-btn">🚨 REPORT</button>
+            <button id="closeBtn" class="close-btn">✕ CLOSE</button>
+            <button id="supportBtn" class="support-btn">💬 SUPPORT</button>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+        <span class="lord">⚡ DEV LORD EMERAUDE ⚡</span><br>
+        <span class="emeraude">▸ SECURE • PRIVATE • UNBREAKABLE ◂</span>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    // ===== CONFIGURATION =====
+    const TELEGRAM_LINK = 'https://t.me/DevLordEmeraude'; // 🔥 CHANGEZ ICI ! 🔥
+    const API_URL = 'http://localhost:3000/api';
+    
+    // ===== ÉLÉMENTS DOM =====
+    const numeroInput = document.getElementById('numeroInput');
+    const checkBtn = document.getElementById('checkBtn');
+    const resultDiv = document.getElementById('result');
+    const statusIcon = document.getElementById('statusIcon');
+    const statusTitle = document.getElementById('statusTitle');
+    const statutDetail = document.getElementById('statutDetail');
+    const numeroAffiche = document.getElementById('numeroAffiche');
+    const spamCount = document.getElementById('spamCount');
+    const scanId = document.getElementById('scanId');
+    const reportBtn = document.getElementById('reportBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const supportBtn = document.getElementById('supportBtn');
+
+    // ===== ÉCOUTEURS =====
+    checkBtn.addEventListener('click', checkNumber);
+    numeroInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkNumber();
+    });
+
+    closeBtn.addEventListener('click', () => {
+        resultDiv.classList.remove('show');
+    });
+
+    // 🔥 Bouton SUPPORT → Telegram
+    supportBtn.addEventListener('click', () => {
+        window.open(TELEGRAM_LINK, '_blank');
+    });
+
+    reportBtn.addEventListener('click', reportSpam);
+
+    // ===== GÉNÉRER SCAN ID =====
+    function generateScanId() {
+        return '0x' + Math.random().toString(16).substr(2, 6).toUpperCase();
+    }
+
+    // ===== FONCTION PRINCIPALE =====
+    async function checkNumber() {
+        const numero = numeroInput.value.trim();
+        
+        if (!numero) {
+            alert('⚠️ ENTER A VALID NUMBER');
+            return;
+        }
+
+        const fullNumber = `+509${numero}`;
+        
+        // AFFICHAGE CHARGEMENT
+        resultDiv.classList.add('show');
+        statusIcon.textContent = '⏳';
+        statusTitle.textContent = 'SCANNING...';
+        statutDetail.textContent = 'CHECKING';
+        statutDetail.className = 'value status-checking';
+        numeroAffiche.textContent = fullNumber;
+        spamCount.textContent = '--';
+        scanId.textContent = generateScanId();
+        reportBtn.disabled = true;
+
+        try {
+            // Simulation d'appel API (pour démo)
+            // En production, remplace par : await fetch(`${API_URL}/check`, ...)
+            
+            // 🔥 SIMULATION (à remplacer par le vrai backend)
+            const simulatedResult = await simulateCheck(fullNumber);
+            
+            displayResult(simulatedResult);
+            
+        } catch (error) {
+            alert('⚠️ CONNECTION ERROR');
+            console.error(error);
+        }
+    }
+
+    // ===== SIMULATION (À SUPPRIMER EN PRODUCTION) =====
+    async function simulateCheck(numero) {
+        // Simulation : aléatoire (70% actif, 30% banni)
+        const isActive = Math.random() > 0.3;
+        const reports = Math.floor(Math.random() * 10);
+        
+        return {
+            numero: numero,
+            status: isActive ? 'ACTIVE' : 'BANNED',
+            message: isActive ? '✅ NUMBER IS ACTIVE' : '❌ NUMBER IS BANNED',
+            isRegistered: isActive,
+            spamReports: reports,
+            scanId: generateScanId()
+        };
+    }
+
+    // ===== AFFICHER RÉSULTAT =====
+    function displayResult(data) {
+        const isActive = data.status === 'ACTIVE';
+        const isBanned = data.status === 'BANNED';
+
+        // ICON & TITRE
+        if (isActive) {
+            statusIcon.textContent = '✅';
+            statusTitle.textContent = '● ACTIVE ●';
+            statusTitle.style.color = '#00ff66';
+            statutDetail.textContent = '✦ ACTIVE ✦';
+            statutDetail.className = 'value status-active';
+        } else if (isBanned) {
+            statusIcon.textContent = '🚫';
+            statusTitle.textContent = '⛔ BANNED ⛔';
+            statusTitle.style.color = '#ff3366';
+            statutDetail.textContent = '⛔ BANNED ⛔';
+            statutDetail.className = 'value status-banned';
+        }
+
+        // INFOS
+        numeroAffiche.textContent = data.numero;
+        spamCount.textContent = data.spamReports || 0;
+        scanId.textContent = generateScanId();
+        reportBtn.disabled = false;
+
+        // SI BANNI → MESSAGE SPÉCIAL
+        if (isBanned) {
+            statusTitle.textContent = '⛔ BANNED ⛔ CONTACT SUPPORT';
+            statusTitle.style.color = '#ff3366';
+            statusTitle.style.textShadow = '0 0 30px rgba(255,51,102,0.3)';
+            statusIcon.textContent = '🚫';
+            
+            // Message personnalisé
+            statutDetail.textContent = '⛔ BANNED ⛔';
+            statutDetail.className = 'value status-banned';
+        }
+    }
+
+    // ===== SIGNALER =====
+    async function reportSpam() {
+        const numero = numeroAffiche.textContent;
+        
+        if (!confirm(`⚠️ REPORT ${numero} AS SPAM ?`)) return;
+
+        try {
+            // Simulation (à remplacer par le vrai fetch)
+            const currentReports = parseInt(spamCount.textContent) + 1;
+            spamCount.textContent = currentReports;
+            alert(`✅ NUMBER REPORTED ${currentReports} TIMES`);
+            
+            // 🔥 VRAI APPEL (quand backend prêt)
+            // await fetch(`${API_URL}/report`, {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify({ numero })
+            // });
+            
+        } catch (error) {
+            alert('⚠️ REPORT FAILED');
+        }
+    }
+
+    // ===== EFFET MATRIX EN ARRIÈRE-PLAN (optionnel) =====
+    console.log('⚡ DEV LORD EMERAUDE BAN CHECKER ⚡');
+    console.log('🔒 SECURE • PRIVATE • UNBREAKABLE');
+    console.log('💬 TELEGRAM: ' + TELEGRAM_LINK);
+
+    // ===== ALERTE DE BIENVENUE =====
+    setTimeout(() => {
+        console.log('✅ SYSTEM READY');
+        console.log('📱 ENTER NUMBER TO SCAN');
+    }, 500);
+</script>
+
+</body>
+  </html>
